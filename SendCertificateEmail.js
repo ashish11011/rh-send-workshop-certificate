@@ -71,22 +71,22 @@ async function sendCertificateEmail({
 }) {
   // ── Step 1: Store URL in PostgreSQL ─────────────────────────────────────────
   // Adjust the table/column names to match your schema.
-  const { rows } = await db.query(
-    `UPDATE workshop_registration
-     SET certificate_url = $1
-     WHERE id = $2
-     RETURNING *`,
-    [
-      certificateUrl.replace(
-        "https://rh-healthcare.s3.ap-south-1.amazonaws.com",
-        "",
-      ),
-      id,
-    ],
-  );
+  // const { rows } = await db.query(
+  //   `UPDATE workshop_registration
+  //    SET certificate_url = $1
+  //    WHERE id = $2
+  //    RETURNING *`,
+  //   [
+  //     certificateUrl.replace(
+  //       "https://rh-healthcare.s3.ap-south-1.amazonaws.com",
+  //       "",
+  //     ),
+  //     id,
+  //   ],
+  // );
 
-  const dbRow = rows[0];
-  console.log(`🗄️   DB saved → id: ${dbRow.id}, slug: ${dbRow.slug}`);
+  // const dbRow = rows[0];
+  // console.log(`🗄️   DB saved → id: ${dbRow.id}, slug: ${dbRow.slug}`);
 
   // ── Step 2: Send email via SES ───────────────────────────────────────────────
   const command = new SendEmailCommand({
@@ -118,7 +118,7 @@ async function sendCertificateEmail({
 
   console.log(`📧  Email sent → ${email} (SES MessageId: ${messageId})`);
 
-  return { messageId, dbRow };
+  return { messageId };
 }
 
 module.exports = { sendCertificateEmail };
